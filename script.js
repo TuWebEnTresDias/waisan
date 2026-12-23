@@ -9,8 +9,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(
 window.matchMedia('(min-width:701px)').addEventListener('change', e => { if(e.matches) closeMenu(); });
 document.querySelector('#contactForm').addEventListener('submit', e => {
   e.preventDefault();
+  if (!e.currentTarget.reportValidity()) return;
   const data = new FormData(e.currentTarget);
+  if (!String(data.get('nombre')||'').trim() || !String(data.get('consulta')||'').trim() || !String(data.get('zona')||'').trim()) return;
   const text = 'Hola Waisan, soy ' + data.get('nombre').trim() + '. Estoy en ' + data.get('zona').trim() + '. Necesito: ' + data.get('consulta').trim();
+  window.SiteConversions?.formSubmitted(e.currentTarget, 'whatsapp_handoff');
   window.open(whatsapp(text), '_blank', 'noopener,noreferrer');
 });
 document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
